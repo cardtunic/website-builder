@@ -8,8 +8,8 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-06-05",
   "observability": {
-    "enabled": true,
+    "enabled": true
   },
   "upload_source_maps": true,
-  "compatibility_flags": ["nodejs_compat"],
+  "compatibility_flags": ["nodejs_compat"]
 }
