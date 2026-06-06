@@ -9,7 +9,7 @@
   "scripts": {
     "lint": "pnpm api:lint && pnpm web:lint",
     "format": "pnpm api:format && pnpm web:format",
-    "api:deploy": "pnpm --filter api deploy",
+    "api:deploy": "pnpm --filter api run deploy",
     "api:dev": "pnpm --filter api dev",
     "api:lint": "pnpm --filter api lint",
     "api:format": "pnpm --filter api format",
@@ -17,6 +17,7 @@
     "api:typegen": "pnpm --filter api cf-typegen",
     "web:dev": "pnpm --filter web dev",
     "web:build": "pnpm --filter web build",
+    "web:deploy": "pnpm --filter web run deploy",
     "web:lint": "pnpm --filter web lint",
     "web:format": "pnpm --filter web format",
     "web:preview": "pnpm --filter web preview",
@@ -30,6 +31,7 @@
     "@types/node": "^25.9.2",
     "concurrently": "^10.0.3",
     "typescript": "^5.5.2",
-    "vitest": "~3.2.0"
+    "vitest": "~3.2.0",
+    "wrangler": "^4.98.0"
   }
 }
