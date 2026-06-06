@@ -1,19 +1,35 @@
 {
-	"name": "website-builder",
-	"version": "0.0.0",
-	"private": true,
-	"scripts": {
-		"deploy": "wrangler deploy",
-		"dev": "wrangler dev",
-		"start": "wrangler dev",
-		"test": "vitest",
-		"cf-typegen": "wrangler types"
-	},
-	"devDependencies": {
-		"@cloudflare/vitest-pool-workers": "^0.12.4",
-		"@types/node": "^25.9.2",
-		"typescript": "^5.5.2",
-		"vitest": "~3.2.0",
-		"wrangler": "^4.98.0"
-	}
+  "name": "website-builder",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=22.12.0 <25"
+  },
+  "scripts": {
+    "lint": "pnpm api:lint && pnpm web:lint",
+    "format": "pnpm api:format && pnpm web:format",
+    "api:deploy": "pnpm --filter api deploy",
+    "api:dev": "pnpm --filter api dev",
+    "api:lint": "pnpm --filter api lint",
+    "api:format": "pnpm --filter api format",
+    "api:test": "pnpm --filter api test",
+    "api:typegen": "pnpm --filter api cf-typegen",
+    "web:dev": "pnpm --filter web dev",
+    "web:build": "pnpm --filter web build",
+    "web:lint": "pnpm --filter web lint",
+    "web:format": "pnpm --filter web format",
+    "web:preview": "pnpm --filter web preview",
+    "web:prepare": "pnpm --filter web prepare",
+    "web:check": "pnpm --filter api web",
+    "web:check-watch": "pnpm --filter web check:watch",
+    "dev": "pnpm concurrently -n web,api -c blue,magenta \"pnpm web:dev\" \"pnpm api:dev\""
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.4.16",
+    "@types/node": "^25.9.2",
+    "concurrently": "^10.0.3",
+    "typescript": "^5.5.2",
+    "vitest": "~3.2.0"
+  }
 }

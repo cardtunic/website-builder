@@ -1,0 +1,17 @@
+{
+  "extends": "//",
+  "files": {
+    "includes": [
+      "src/**/*.svelte",
+      "src/**/*.ts",
+      "src/**/*.js",
+      "src/**/*.html",
+      "*.json",
+      "*.ts",
+      "*.js"
+    ]
+  },
+  "linter": {
+    "includes": ["src/**/*.ts", "src/**/*.js", "*.json", "*.ts", "*.js"]
+  }
+}
