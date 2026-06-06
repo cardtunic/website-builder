@@ -9,10 +9,12 @@
   "scripts": {
     "lint": "pnpm api:lint && pnpm web:lint",
     "format": "pnpm api:format && pnpm web:format",
+    "format:check": "pnpm api:format:check && pnpm web:format:check",
     "api:deploy": "pnpm --filter api run deploy",
     "api:dev": "pnpm --filter api dev",
     "api:lint": "pnpm --filter api lint",
     "api:format": "pnpm --filter api format",
+    "api:format:check": "pnpm --filter api exec biome format .",
     "api:test": "pnpm --filter api test",
     "api:typegen": "pnpm --filter api cf-typegen",
     "web:dev": "pnpm --filter web dev",
@@ -20,10 +22,11 @@
     "web:deploy": "pnpm --filter web run deploy",
     "web:lint": "pnpm --filter web lint",
     "web:format": "pnpm --filter web format",
+    "web:format:check": "pnpm --filter web exec biome format .",
     "web:preview": "pnpm --filter web preview",
     "web:prepare": "pnpm --filter web prepare",
-    "web:check": "pnpm --filter api web",
-    "web:check-watch": "pnpm --filter web check:watch",
+    "web:check": "pnpm --filter web check",
+    "web:check:watch": "pnpm --filter web check:watch",
     "dev": "pnpm concurrently -n web,api -c blue,magenta \"pnpm web:dev\" \"pnpm api:dev\""
   },
   "devDependencies": {
